@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Qurat 🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #7c5cbf;
+    --accent-light: #ede8f7;
+    --accent-deep: #5a3f99;
+    --cream: #f9f7fd;
+    --text: #1e1829;
+    --muted: #6b5f82;
+    --card: #ffffff;
+  }
+
+  html, body { height: 100%; overflow: hidden; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ambient sparkles */
+  .sparkles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .sp {
+    position: absolute;
+    opacity: 0;
+    animation: sparkle linear infinite;
+  }
+  @keyframes sparkle {
+    0%   { opacity: 0; transform: scale(0.5); }
+    50%  { opacity: 0.55; transform: scale(1.1); }
+    100% { opacity: 0; transform: scale(0.5) translateY(-20px); }
+  }
+
+  /* card */
+  .card {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2.75rem 2.25rem 2.25rem;
+    max-width: 400px;
+    width: 91%;
+    background: var(--card);
+    border-radius: 26px;
+    box-shadow: 0 10px 52px rgba(124,92,191,0.13), 0 1px 4px rgba(0,0,0,0.04);
+    animation: fadeUp 0.65s ease both;
+    display: none;
+  }
+  .card.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .icon { font-size: 2.8rem; display: block; margin-bottom: 0.6rem; }
+  .icon.pulse { animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 0.7rem;
+  }
+
+  .headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 6vw, 29px);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .divider {
+    width: 36px; height: 2px;
+    background: var(--accent-light);
+    margin: 0.9rem auto;
+    border-radius: 2px;
+  }
+
+  .desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 295px;
+    margin: 0 auto 1.9rem;
+  }
+
+  .btns {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-yes {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 13px 32px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    letter-spacing: 0.2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-yes:hover { background: var(--accent-deep); transform: scale(1.05); }
+  .btn-yes:active { transform: scale(0.97); }
+
+  /* floating escape button */
+  .btn-esc {
+    background: #fff;
+    color: var(--muted);
+    border: 1px solid #ddd8ef;
+    border-radius: 50px;
+    padding: 13px 32px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    position: fixed;
+    white-space: nowrap;
+    z-index: 999;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: opacity 0.2s;
+  }
+  .btn-esc:hover { opacity: 0.6; }
+
+  /* text input */
+  .inp-wrap { margin-bottom: 1.5rem; }
+  .inp-wrap input {
+    width: 100%;
+    border: 1.5px solid #dddaf0;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: #faf9fd;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .inp-wrap input:focus { border-color: var(--accent); }
+  .inp-wrap input::placeholder { color: #c0bacf; }
+  .inp-wrap input.err { border-color: #e05577; }
+
+  .footer-note {
+    margin-top: 1.6rem;
+    font-size: 11px;
+    color: #cac5dc;
+    letter-spacing: 1px;
+  }
+
+  /* final card */
+  .chip {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent-deep);
+    border-radius: 10px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 4px;
+  }
+  .chips-wrap { margin: 1rem 0 0.25rem; }
+  .final-line {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(19px, 5vw, 23px);
+    color: var(--accent-deep);
+    line-height: 1.45;
+    margin-bottom: 0.4rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="sparkles" id="sparkles"></div>
+
+<!-- S1: Main invite -->
+<div class="card active" id="s1">
+  <span class="icon pulse">✨</span>
+  <p class="eyebrow">Hey Qurat</p>
+  <h1 class="headline">Can we hang out sometime?</h1>
+  <div class="divider"></div>
+  <p class="desc">It's been a while and I really think we should catch up — just the two of us, somewhere nice. What do you say?</p>
+  <div class="btns">
+    <button class="btn-yes" onclick="goTo('s2')">Yes, sounds fun! 😊</button>
+  </div>
+  <p class="footer-note">been looking forward to this ♡</p>
+</div>
+
+<!-- S2: Chai or Coffee -->
+<div class="card" id="s2">
+  <span class="icon">☕</span>
+  <p class="eyebrow">Quick question</p>
+  <h1 class="headline">Chai or Coffee?</h1>
+  <div class="divider"></div>
+  <p class="desc">An important decision. Choose wisely, Qurat.</p>
+  <div class="btns">
+    <button class="btn-yes" onclick="pickDrink('Chai 🍵')">Chai 🍵</button>
+  </div>
+  <p class="footer-note">think carefully 😄</p>
+</div>
+
+<!-- S3: Place -->
+<div class="card" id="s3">
+  <span class="icon">📍</span>
+  <p class="eyebrow">Perfect choice!</p>
+  <h1 class="headline">Where should we meet?</h1>
+  <div class="divider"></div>
+  <p class="desc">Pick a spot you like — anywhere works for me.</p>
+  <div class="inp-wrap">
+    <input type="text" id="place-inp" placeholder="e.g. Jinnah Park, The Coffee House..." />
+  </div>
+  <div class="btns">
+    <button class="btn-yes" onclick="pickPlace()">Sounds good! 👍</button>
+  </div>
+</div>
+
+<!-- S4: Time -->
+<div class="card" id="s4">
+  <span class="icon">🕐</span>
+  <p class="eyebrow">Almost there</p>
+  <h1 class="headline">What time works for you?</h1>
+  <div class="divider"></div>
+  <p class="desc">Just let me know when — I'll be there.</p>
+  <div class="inp-wrap">
+    <input type="text" id="time-inp" placeholder="e.g. 4pm, evening, after 5..." />
+  </div>
+  <div class="btns">
+    <button class="btn-yes" onclick="pickTime()">That works! ✅</button>
+  </div>
+</div>
+
+<!-- S5: Final -->
+<div class="card" id="s5">
+  <span class="icon pulse">🌟</span>
+  <p class="eyebrow">It's a plan!</p>
+  <h2 class="final-line">Can't wait to see you, Qurat.</h2>
+  <div class="divider"></div>
+  <div class="chips-wrap" id="chips"></div>
+  <p class="desc" style="margin-top:1rem;">This is going to be so much fun. Take care until then — see you soon! 💫</p>
+  <p class="footer-note">looking forward to it ♡</p>
+</div>
+
+<!-- floating escape button -->
+<button class="btn-esc" id="esc-btn" onmouseenter="runAway()" ontouchstart="runAway(event)">No</button>
+
+<script>
+  // ── SPARKLES ──
+  const sc = document.getElementById('sparkles');
+  '✦✧⋆·✨★'.split('').forEach((ch, i) => {
+    for (let j = 0; j < 4; j++) {
+      const el = document.createElement('div');
+      el.className = 'sp';
+      el.textContent = ch;
+      el.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*100}vh;font-size:${10+Math.random()*10}px;animation-duration:${3+Math.random()*5}s;animation-delay:${Math.random()*7}s;`;
+      sc.appendChild(el);
+    }
+  });
+
+  // ── STATE ──
+  let data = { drink: '', place: '', time: '' };
+  let attempts = 0;
+  const esc = document.getElementById('esc-btn');
+
+  // ── NAVIGATION ──
+  function goTo(id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    const next = document.getElementById(id);
+    next.style.animation = 'none';
+    void next.offsetWidth;
+    next.style.animation = '';
+    next.classList.add('active');
+    attempts = 0;
+
+    // configure escape button per step
+    if (id === 's1') {
+      setEsc('No', true);
+    } else if (id === 's2') {
+      setEsc('Coffee ☕', true);
+    } else {
+      esc.style.display = 'none';
+    }
+  }
+
+  function setEsc(label, show) {
+    esc.textContent = label;
+    esc.style.opacity = '1';
+    esc.style.display = show ? 'block' : 'none';
+    esc.style.transition = 'none';
+    const vw = window.innerWidth, vh = window.innerHeight;
+    esc.style.left = (vw / 2 + 58) + 'px';
+    esc.style.top  = (vh / 2 + 44) + 'px';
+  }
+
+  // ── ESCAPE / RUN AWAY ──
+  function runAway(e) {
+    if (e) e.preventDefault();
+    attempts++;
+    const bw = esc.offsetWidth || 110;
+    const bh = esc.offsetHeight || 48;
+    const mg = 12, vw = window.innerWidth, vh = window.innerHeight;
+    let nx, ny, t = 0;
+    do {
+      nx = mg + Math.random() * (vw - bw - mg * 2);
+      ny = mg + Math.random() * (vh - bh - mg * 2);
+      t++;
+    } while (t < 20 && nearCenter(nx, ny, bw, bh));
+
+    esc.style.transition = 'left 0.3s cubic-bezier(.36,.07,.19,.97), top 0.3s cubic-bezier(.36,.07,.19,.97)';
+    esc.style.left = nx + 'px';
+    esc.style.top  = ny + 'px';
+
+    const step = document.querySelector('.card.active')?.id;
+
+    if (step === 's1') {
+      if (attempts === 4)  esc.textContent = 'Nope! 😤';
+      if (attempts === 7)  esc.textContent = 'Stop chasing me 🙈';
+      if (attempts >= 10) { esc.style.opacity = '0.15'; esc.textContent = '...'; }
+    } else if (step === 's2') {
+      if (attempts === 3)  esc.textContent = 'Coffee!! ☕😤';
+      if (attempts === 6)  esc.textContent = 'I said coffee 😅';
+      if (attempts >= 9)  { esc.style.opacity = '0.15'; esc.textContent = 'fine... chai 🥺'; }
+    }
+  }
+
+  function nearCenter(x, y, bw, bh) {
+    const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
+    const dx = (x + bw/2) - cx, dy = (y + bh/2) - cy;
+    return Math.sqrt(dx*dx + dy*dy) < 130;
+  }
+
+  // ── STEPS ──
+  function pickDrink(d) { data.drink = d; goTo('s3'); }
+
+  function pickPlace() {
+    const el = document.getElementById('place-inp');
+    const v = el.value.trim();
+    if (!v) { el.classList.add('err'); return; }
+    el.classList.remove('err');
+    data.place = v;
+    goTo('s4');
+  }
+
+  function pickTime() {
+    const el = document.getElementById('time-inp');
+    const v = el.value.trim();
+    if (!v) { el.classList.add('err'); return; }
+    el.classList.remove('err');
+    data.time = v;
+    showFinal();
+  }
+
+  function showFinal() {
+    document.getElementById('chips').innerHTML =
+      `<span class="chip">☕ ${data.drink}</span>` +
+      `<span class="chip">📍 ${data.place}</span>` +
+      `<span class="chip">🕐 ${data.time}</span>`;
+    goTo('s5');
+  }
+
+  // ── INIT ──
+  setEsc('No', true);
+  window.addEventListener('resize', () => { if (esc.style.display !== 'none') setEsc(esc.textContent, true); });
+</script>
+</body>
+</html>
